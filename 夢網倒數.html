@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Living Together Timer</title>
+
+<!-- Google Font: Italianno -->
+<link href="https://fonts.googleapis.com/css2?family=Italianno&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: #f6f1e7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .paper {
+        background: #ffffffee;
+        width: 90%;
+        max-width: 520px;
+        border-radius: 20px;
+        padding: 40px 30px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Paper tape */
+    .tape {
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-3deg);
+        width: 160px;
+        height: 40px;
+        background: rgba(255, 238, 150, 0.7);
+        border-radius: 5px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        backdrop-filter: blur(3px);
+    }
+
+    /* Plant corners */
+    .plant-corner {
+        position: absolute;
+        opacity: 0.8;
+    }
+    .plant-top-left { top: -25px; left: -25px; width: 90px; }
+    .plant-top-right { top: -15px; right: -25px; width: 85px; }
+    .plant-bottom-left { bottom: -20px; left: -20px; width: 95px; }
+    .plant-bottom-right { bottom: -25px; right: -25px; width: 90px; }
+
+    /* Title */
+    .title {
+        font-family: "Italianno", cursive;
+        font-size: 3.2rem;
+        text-align: center;
+        margin-bottom: 10px;
+        margin-top: 10px;
+        color: #355834;
+    }
+
+    /* Icons under title */
+    .icons {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-bottom: 25px;
+    }
+
+    .icons svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Timer text (same font as title) */
+    #timer {
+        font-family: "Italianno", cursive;
+        font-size: 2.2rem;
+        text-align: center;
+        color: #355834;
+        line-height: 1.4;
+        font-weight: 400;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="paper">
+
+    <!-- Tape -->
+    <div class="tape"></div>
+
+    <!-- Plant corners -->
+    <svg class="plant-corner plant-top-left" viewBox="0 0 64 64" fill="#7bbf87">
+        <path d="M32 2C22 10 20 22 22 30s10 14 10 14 8-6 10-14S42 10 32 2z"/>
+        <path d="M12 22c8-2 14 0 18 4s4 10 4 10-6 2-12-2-10-12-10-12z"/>
+    </svg>
+
+    <svg class="plant-corner plant-top-right" viewBox="0 0 64 64" fill="#9ed2a1">
+        <path d="M32 2c10 8 12 20 10 28s-10 14-10 14-8-6-10-14S22 10 32 2z"/>
+        <path d="M52 22c-8-2-14 0-18 4s-4 10-4 10 6 2 12-2 10-12 10-12z"/>
+    </svg>
+
+    <svg class="plant-corner plant-bottom-left" viewBox="0 0 64 64" fill="#a3d9b5">
+        <path d="M32 62C22 54 20 42 22 34s10-14 10-14 8 6 10 14 0 20-10 28z"/>
+        <path d="M14 42c6 4 12 4 16 2s6-8 6-8-4-4-10-4-12 6-12 10z"/>
+    </svg>
+
+    <svg class="plant-corner plant-bottom-right" viewBox="0 0 64 64" fill="#89c69a">
+        <path d="M32 62c10-8 12-20 10-28s-10-14-10-14-8 6-10 14 0 20 10 28z"/>
+        <path d="M50 42c-6 4-12 4-16 2s-6-8-6-8 4-4 10-4 12 6 12 10z"/>
+    </svg>
+
+    <!-- Title -->
+    <div class="title">Living Together</div>
+
+    <!-- Icons under title -->
+    <div class="icons">
+        <svg viewBox="0 0 24 24" fill="#4caf50">
+            <path d="M6 2a2 2 0 0 0-2 2v16a1 1 0 0 0 1.447.894L12 18.118l6.553 2.776A1 1 0 0 0 20 20V4a2 2 0 0 0-2-2H6z"/>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="#9b59b6">
+            <path d="M6 2a2 2 0 0 0-2 2v16a1 1 0 0 0 1.447.894L12 18.118l6.553 2.776A1 1 0 0 0 20 20V4a2 2 0 0 0-2-2H6z"/>
+        </svg>
+    </div>
+
+    <!-- Timer -->
+    <div id="timer">Loading...</div>
+
+</div>
+
+<script>
+    const startTime = new Date("2023-10-30T00:00:00");
+
+    function updateTimer() {
+        const now = new Date();
+        let diff = now - startTime;
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff %= (1000 * 60 * 60 * 24);
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff %= (1000 * 60 * 60);
+
+        const minutes = Math.floor(diff / (1000 * 60));
+        diff %= (1000 * 60);
+
+        const seconds = Math.floor(diff / 1000);
+
+        document.getElementById("timer").innerHTML =
+            `It has been<br>${days} days ${hours} hours ${minutes} minutes ${seconds} seconds`;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+</body>
+</html>
